@@ -24,6 +24,11 @@ p{margin:0 0 14px}
 .tag{display:inline-block;font-family:system-ui,sans-serif;font-size:.72rem;padding:2px 9px;border:1px solid var(--line);border-radius:99px;margin:10px 6px 0 0;color:var(--muted)}
 .skills{display:flex;flex-wrap:wrap;gap:8px;font-family:system-ui,sans-serif}
 .skills span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.92rem}
+.demo{margin-top:14px}
+.demo button{font-family:system-ui,-apple-system,sans-serif;font-size:.9rem;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.demo button:hover{opacity:.9}
+.demo video{display:block;width:100%;max-height:70vh;margin-top:14px;border-radius:10px;background:#000}
+#demo-err{margin-top:10px;font-family:system-ui,sans-serif;font-size:.85rem}
 a{color:var(--accent)}
 footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
 </style>
@@ -34,21 +39,35 @@ footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:v
 <h1>Hi, I’m Anil.</h1>
 <p class="lede">I’m an iOS developer who also builds games. I like turning small mechanics into things people actually want to play.</p>
 
-<h2>Selected work</h2>
+<h2>Godot</h2>
 <div class="card">
 <h3>Monster War</h3>
 <p>A portrait-orientation iOS card battler built in Godot, where ghosts summoned from cards fight waves of skeleton enemies.</p>
 <span class="tag">Godot</span><span class="tag">iOS</span><span class="tag">Game design</span>
+<div class="demo">
+<button type="button" id="demo-btn">&#9654; Play demo</button>
+<div id="demo-wrap" hidden>
+<video id="demo-video" controls playsinline preload="none" src="MonsterWarDemo.MP4"></video>
+<p id="demo-err" hidden>Couldn’t load MonsterWarDemo.MP4. Make sure it’s in the same folder as index.html.</p>
 </div>
+</div>
+</div>
+<h2>Unity</h2><div class="card">
+<h3>Xylophone Mechanic</h3>
+<p>A Unity prototype with note-sequence gameplay and a player that synthesizes its own sine-wave audio, with no imported sound files.</p>
+<span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Procedural audio</span>
+</div>
+
+<h2>iOS apps</h2>
 <div class="card">
 <h3>Multiplayer Stock Game</h3>
 <p>A competitive stock-investing game where players go head to head. I’m designing the gameplay, UI assets and branding.</p>
 <span class="tag">Multiplayer</span><span class="tag">UI design</span><span class="tag">In progress</span>
 </div>
 <div class="card">
-<h3>Xylophone Mechanic</h3>
-<p>A Unity prototype with note-sequence gameplay and a player that synthesizes its own sine-wave audio, with no imported sound files.</p>
-<span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Procedural audio</span>
+<h3>Your iOS app name</h3>
+<p>Placeholder: a one-line description of an app you’ve built or shipped in Swift.</p>
+<span class="tag">Swift</span><span class="tag">iOS</span>
 </div>
 
 <h2>What I work with</h2>
@@ -64,5 +83,15 @@ footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:v
 
 <footer>© Anil</footer>
 </main>
+<script>
+(function(){
+var btn=document.getElementById('demo-btn'),wrap=document.getElementById('demo-wrap'),vid=document.getElementById('demo-video'),err=document.getElementById('demo-err');
+btn.addEventListener('click',function(){
+if(wrap.hidden){wrap.hidden=false;btn.innerHTML='&#10005; Close demo';var p=vid.play();if(p&&p.catch){p.catch(function(){});}}
+else{vid.pause();wrap.hidden=true;btn.innerHTML='&#9654; Play demo';}
+});
+vid.addEventListener('error',function(){err.hidden=false;});
+})();
+</script>
 </body>
 </html>
