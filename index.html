@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anil — iOS &amp; Game Developer</title>
+<meta name="claude:search" content="Personal portfolio website for Anil, an iOS developer and game developer based in Charlotte, NC. Lists selected projects including a Godot iOS card game, Unity/C# prototypes and a multiplayer stock game. Clean single-page layout with light and dark themes. Similar to a developer resume site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf8f5;--fg:#1c1b1a;--muted:#6b6862;--card:#fff;--line:#e5e1da;--accent:#d9501e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151413;--fg:#f1eee9;--muted:#a09b93;--card:#1e1d1b;--line:#33312e;--accent:#ff7a45}}
+:root[data-theme="dark"]{--bg:#151413;--fg:#f1eee9;--muted:#a09b93;--card:#1e1d1b;--line:#33312e;--accent:#ff7a45}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:64px 24px 80px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin:56px 0 18px}
+p{margin:0 0 14px}
+.lede{font-size:1.25rem;color:var(--muted);max-width:34em}
+.meta{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:.72rem;padding:2px 9px;border:1px solid var(--line);border-radius:99px;margin:10px 6px 0 0;color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;font-family:system-ui,sans-serif}
+.skills span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.92rem}
+a{color:var(--accent)}
+footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<p class="meta">Charlotte, NC</p>
+<h1>Hi, I’m Anil.</h1>
+<p class="lede">I’m an iOS developer who also builds games. I like turning small mechanics into things people actually want to play.</p>
+
+<h2>Selected work</h2>
+<div class="card">
+<h3>Monster War</h3>
+<p>A portrait-orientation iOS card battler built in Godot, where ghosts summoned from cards fight waves of skeleton enemies.</p>
+<span class="tag">Godot</span><span class="tag">iOS</span><span class="tag">Game design</span>
+</div>
+<div class="card">
+<h3>Multiplayer Stock Game</h3>
+<p>A competitive stock-investing game where players go head to head. I’m designing the gameplay, UI assets and branding.</p>
+<span class="tag">Multiplayer</span><span class="tag">UI design</span><span class="tag">In progress</span>
+</div>
+<div class="card">
+<h3>Xylophone Mechanic</h3>
+<p>A Unity prototype with note-sequence gameplay and a player that synthesizes its own sine-wave audio, with no imported sound files.</p>
+<span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Procedural audio</span>
+</div>
+
+<h2>What I work with</h2>
+<div class="skills">
+<span>Swift</span><span>iOS</span><span>Unity</span><span>C#</span><span>Godot</span><span>Game design</span>
+</div>
+
+<h2>About</h2>
+<p>I’m based in the Charlotte area. By day I build for iOS; the rest of the time I’m prototyping games and testing out ideas for mechanics.</p>
+
+<h2>Get in touch</h2>
+<p><a href="mailto:you@example.com">you@example.com</a></p>
+
+<footer>© Anil</footer>
+</main>
+</body>
+</html>
