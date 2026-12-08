@@ -28,7 +28,7 @@ p{margin:0 0 14px}
 .demo button{font-family:system-ui,-apple-system,sans-serif;font-size:.9rem;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
 .demo button:hover{opacity:.9}
 .demo video{display:block;width:100%;max-height:70vh;margin-top:14px;border-radius:10px;background:#000}
-#demo-err{margin-top:10px;font-family:system-ui,sans-serif;font-size:.85rem}
+.demo-err{margin-top:10px;font-family:system-ui,sans-serif;font-size:.85rem}
 a{color:var(--accent)}
 footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
 </style>
@@ -45,14 +45,42 @@ footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:v
 <p>A portrait-orientation iOS card battler built in Godot, where ghosts summoned from cards fight waves of skeleton enemies.</p>
 <span class="tag">Godot</span><span class="tag">iOS</span><span class="tag">Game design</span>
 <div class="demo">
-<button type="button" id="demo-btn">&#9654; Play demo</button>
-<div id="demo-wrap" hidden>
-<video id="demo-video" controls playsinline preload="none" src="MonsterWarDemo-small.mp4"></video>
-<p id="demo-err" hidden>Couldn’t load MonsterWarDemo-small.mp4. Make sure it’s in the same folder as index.html.</p>
+<button type="button" class="demo-btn">&#9654; Play demo</button>
+<div class="demo-wrap" hidden>
+<video class="demo-video" controls playsinline preload="none" src="MonsterWarDemo-small.mp4"></video>
+<p class="demo-err" hidden>Couldn’t load MonsterWarDemo-small.mp4. Make sure it’s in the same folder as index.html.</p>
 </div>
 </div>
 </div>
-<h2>Unity</h2><div class="card">
+<h2>Unity</h2>
+<div class="card">
+<h3>VR Bucket Truck Operation</h3>
+<p>A Unity VR experience/game to demonstrate how to use a utility worker bucket truck. The user collects coins at different levels using the bucket truck.</p>
+<span class="tag">Unity</span><span class="tag">C#</span><span class="tag">VR</span>
+<div class="demo">
+<button type="button" class="demo-btn">&#9654; Play demo</button>
+<div class="demo-wrap" hidden>
+<video class="demo-video" controls playsinline preload="none" src="CoinCollectorVR.mp4"></video>
+<p class="demo-err" hidden>Couldn’t load CoinCollectorVR.mp4. Make sure it’s in the same folder as index.html.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<h3>VR Fiber Splicing</h3>
+<p>Created a Unity VR experience to splice fiber optic cables used to train utility workers.</p>
+<span class="tag">Unity</span><span class="tag">C#</span><span class="tag">VR</span>
+</div>
+<div class="card">
+<h3>VR Underground Line Repair</h3>
+<p>Created a Unity VR experience to correctly bypass electrical line/shut off and then repair the line.</p>
+<span class="tag">Unity</span><span class="tag">C#</span><span class="tag">VR</span>
+</div>
+<div class="card">
+<h3>VR Fire Extinguisher</h3>
+<p>Created a Unity VR experience to simulate a fire and putting it out using a fire extinguisher. This was used to teach safety in a conference.</p>
+<span class="tag">Unity</span><span class="tag">C#</span><span class="tag">VR</span>
+</div>
+<div class="card">
 <h3>Xylophone Mechanic</h3>
 <p>A Unity prototype with note-sequence gameplay and a player that synthesizes its own sine-wave audio, with no imported sound files.</p>
 <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Procedural audio</span>
@@ -60,14 +88,14 @@ footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:v
 
 <h2>iOS apps</h2>
 <div class="card">
+<h3>Timesheet/Scheduling App for Utility Crews</h3>
+<p>This was an iPad app that was used in a large utility company for time entry, crew scheduling, equipment usage, etc.</p>
+<span class="tag">iOS</span><span class="tag">iPad</span>
+</div>
+<div class="card">
 <h3>Multiplayer Stock Game</h3>
 <p>A competitive stock-investing game where players go head to head. I’m designing the gameplay, UI assets and branding.</p>
 <span class="tag">Multiplayer</span><span class="tag">UI design</span><span class="tag">In progress</span>
-</div>
-<div class="card">
-<h3>Your iOS app name</h3>
-<p>Placeholder: a one-line description of an app you’ve built or shipped in Swift.</p>
-<span class="tag">Swift</span><span class="tag">iOS</span>
 </div>
 
 <h2>What I work with</h2>
@@ -76,22 +104,22 @@ footer{margin-top:64px;font-family:system-ui,sans-serif;font-size:.85rem;color:v
 </div>
 
 <h2>About</h2>
-<p>I’m based in the Charlotte area. By day I build for iOS; the rest of the time I’m prototyping games and testing out ideas for mechanics.</p>
+<p>I’m a US Citizen based in the Charlotte, NC area with over 10 years experience.</p>
 
 <h2>Get in touch</h2>
-<p><a href="mailto:you@example.com">you@example.com</a></p>
+<p><a href="mailto:anilkgupta019@gmail.com">anilkgupta019@gmail.com</a></p>
 
-<footer>© Anil</footer>
+<footer>© Anil Gupta</footer>
 </main>
 <script>
-(function(){
-var btn=document.getElementById('demo-btn'),wrap=document.getElementById('demo-wrap'),vid=document.getElementById('demo-video'),err=document.getElementById('demo-err');
+document.querySelectorAll('.demo').forEach(function(demo){
+var btn=demo.querySelector('.demo-btn'),wrap=demo.querySelector('.demo-wrap'),vid=demo.querySelector('.demo-video'),err=demo.querySelector('.demo-err');
 btn.addEventListener('click',function(){
 if(wrap.hidden){wrap.hidden=false;btn.innerHTML='&#10005; Close demo';var p=vid.play();if(p&&p.catch){p.catch(function(){});}}
 else{vid.pause();wrap.hidden=true;btn.innerHTML='&#9654; Play demo';}
 });
 vid.addEventListener('error',function(){err.hidden=false;});
-})();
+});
 </script>
 </body>
 </html>
